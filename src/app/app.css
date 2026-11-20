@@ -1,0 +1,22 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f5fb;
+  color: #25264a;
+}
+
+
+main {
+  min-height: 75vh;
+  padding: 30px 40px;
+}
+
+.pied-page-placeholder {
+  text-align: center;
+  padding: 20px;
+}
+

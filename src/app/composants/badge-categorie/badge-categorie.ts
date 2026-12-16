@@ -1,13 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { Categorie } from '../../modeles/evenement';
 
 @Component({
-  imports: [],
   selector: 'app-badge-categorie',
-  styleUrl: './badge-categorie.css',
+  imports: [],
   templateUrl: './badge-categorie.html',
+  styleUrl: './badge-categorie.css',
 })
 export class BadgeCategorie {
-  categorie=[
-    {}
-  ]
+
+  categorie = input.required<Categorie>();
+
 }

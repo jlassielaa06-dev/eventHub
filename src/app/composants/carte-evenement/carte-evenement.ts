@@ -1,9 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Evenement } from '../../modeles/evenement';
+import { BadgeCategorie } from '../badge-categorie/badge-categorie';
 
 @Component({
-  imports: [],
   selector: 'app-carte-evenement',
-  styleUrl: './carte-evenement.css',
+  imports: [DatePipe, BadgeCategorie],
   templateUrl: './carte-evenement.html',
+  styleUrl: './carte-evenement.css',
 })
-export class CarteEvenement {}
+export class CarteEvenement {
+
+  evenement = input.required<Evenement>();
+
+  favoriAjoute = output<Evenement>();
+
+  ajouterAuxFavoris() {
+    this.favoriAjoute.emit(this.evenement());
+  }
+
+  get estTermine(): boolean {
+    return this.evenement().date < new Date();
+  }
+}

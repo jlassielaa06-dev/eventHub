@@ -1,1 +1,29 @@
-<p>carte-evenement works!</p>
+<article [class.termine]="estTermine">
+
+  <app-badge-categorie
+    [categorie]="evenement().categorie">
+  </app-badge-categorie>
+
+  <h2>{{ evenement().titre }}</h2>
+
+  <p>Club : {{ evenement().club }}</p>
+
+  <p>
+    Date : {{ evenement().date | date:'EEE d MMM yyyy, HH:mm' }}
+  </p>
+
+  <p>Lieu : {{ evenement().lieu }}</p>
+
+  <p>
+    {{ evenement().gratuit ? 'Gratuit' : 'Payant' }}
+  </p>
+
+  @if (estTermine) {
+    <span class="badge-termine">Terminé</span>
+  }
+
+  <button (click)="ajouterAuxFavoris()">
+    Ajouter aux favoris
+  </button>
+
+</article>

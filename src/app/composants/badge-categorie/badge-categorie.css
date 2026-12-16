@@ -1,0 +1,28 @@
+
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.atelier {
+  background-color: #e0edff;
+  color: #2563a6;
+}
+
+.conference {
+  background-color: #f0e5ff;
+  color: #7c3aed;
+}
+
+.competition {
+  background-color: #ffe8dc;
+  color: #c45b24;
+}
+
+.sortie {
+  background-color: #dcfce7;
+  color: #16834a;
+}

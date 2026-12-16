@@ -1,4 +1,14 @@
-import { Service } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
+import { Evenement } from '../modeles/evenement';
+import { evenements } from '../donnees/evenements';
 
-@Service()
-export class Evenements {}
+@Injectable({
+  providedIn: 'root'
+})
+export class Evenements {
+
+  private _liste = signal<Evenement[]>(evenements);
+
+  liste = this._liste.asReadonly();
+
+}

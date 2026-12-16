@@ -1,0 +1,36 @@
+
+.liste-evenements {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #263b60;
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+.nombre-favoris {
+  text-align: right;
+  color: #405d8c;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+@media (max-width: 600px) {
+  .liste-evenements {
+    padding: 12px;
+  }
+
+  .cartes {
+    grid-template-columns: 1fr;
+  }
+}

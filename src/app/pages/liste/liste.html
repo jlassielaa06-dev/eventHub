@@ -1,1 +1,26 @@
-<p>liste works!</p>
+<section class="liste-evenements">
+
+  <h1>Liste des événements</h1>
+
+  <p class="nombre-favoris">
+    Nombre de favoris : {{ nbFavoris() }}
+  </p>
+
+  <div class="cartes">
+
+    @for (evenement of serviceEvenements.liste(); track evenement.id) {
+
+      <app-carte-evenement
+        [evenement]="evenement"
+        (favoriAjoute)="ajouterFavori($event)">
+      </app-carte-evenement>
+
+    } @empty {
+
+      <p>Aucun événement ne correspond à votre recherche.</p>
+
+    }
+
+  </div>
+
+</section>

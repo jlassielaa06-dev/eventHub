@@ -1,1 +1,100 @@
-<p>detail works!</p>
+<section class="detail-evenement">
+
+  @if (evenement(); as event) {
+
+    <a routerLink="/evenements" class="retour">
+      ← Retour aux événements
+    </a>
+
+    <div class="contenu-detail">
+
+      <h1>{{ event.titre }}</h1>
+
+      <p class="categorie">{{ event.categorie }}</p>
+
+      <p>{{ event.description }}</p>
+
+      <div class="informations">
+
+        <p><strong>Club :</strong> {{ event.club }}</p>
+
+        <p>
+          <strong>Date :</strong>
+          {{ event.date | date:'EEEE d MMMM yyyy à HH:mm' }}
+        </p>
+
+        <p><strong>Lieu :</strong> {{ event.lieu }}</p>
+
+        <p>
+          <strong>Prix :</strong>
+          {{ event.gratuit ? 'Gratuit' : 'Payant' }}
+        </p>
+
+        <p>
+          <strong>Places :</strong>
+          {{ event.capacite - event.placesReservees }}
+          /
+          {{ event.capacite }}
+        </p>
+
+        <p>
+          {{ event.capacite | etatPlaces:event.placesReservees }}
+        </p>
+
+      </div>
+
+      <h3>Remplissage des places</h3>
+
+      <div class="barre-fond">
+        <div
+          class="barre-remplissage"
+          [style.width.%]="pourcentageRemplissage()">
+        </div>
+      </div>
+
+      <p>{{ pourcentageRemplissage() | number:'1.0-0' }} % des places réservées</p>
+
+      @if (dejaInscrit()) {
+
+        <p class="message-inscrit">
+          Vous êtes déjà inscrit.
+        </p>
+
+      } @else if (event.placesReservees >= event.capacite) {
+
+        <p class="message-complet">
+          Cet événement est complet.
+        </p>
+
+      } @else if (estTermine()) {
+
+        <p class="message-termine">
+          Cet événement est terminé.
+        </p>
+
+      } @else {
+
+        <a
+          [routerLink]="['/evenements', event.id, 'reserver']"
+          class="bouton-reserver">
+          Réserver
+        </a>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="introuvable">
+      <h1>Événement introuvable</h1>
+      <p>L'événement demandé n'existe pas.</p>
+
+      <a routerLink="/evenements">
+        Retour à la liste des événements
+      </a>
+    </div>
+
+  }
+
+</section>

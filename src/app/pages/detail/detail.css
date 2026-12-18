@@ -1,0 +1,77 @@
+.detail-evenement {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 25px;
+}
+
+.retour {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #555;
+  text-decoration: none;
+}
+
+.contenu-detail {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.contenu-detail h1 {
+  color: #333;
+}
+
+.categorie {
+  display: inline-block;
+  padding: 7px 12px;
+  background: #e8eaff;
+  color: #4545a5;
+  border-radius: 20px;
+}
+
+.informations {
+  margin-top: 25px;
+  line-height: 1.8;
+}
+
+.barre-fond {
+  width: 100%;
+  height: 14px;
+  background: #e5e5e5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.barre-remplissage {
+  height: 100%;
+  background: #4caf50;
+  border-radius: 10px;
+  transition: width 0.3s;
+}
+
+.bouton-reserver {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 22px;
+  background: #4545a5;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+}
+
+.message-inscrit {
+  color: #278443;
+  font-weight: bold;
+}
+
+.message-complet,
+.message-termine {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.introuvable {
+  text-align: center;
+  padding: 50px 20px;
+}

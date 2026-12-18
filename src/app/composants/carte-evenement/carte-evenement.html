@@ -1,4 +1,5 @@
-<article [class.termine]="estTermine">
+<article [class.termine]="estTermine" 
+[routerLink]="['/evenements', evenement().id]">
 
   <app-badge-categorie
     [categorie]="evenement().categorie">
@@ -19,7 +20,7 @@
     {{ evenement().capacite
       | etatPlaces:evenement().placesReservees }}
   </p>
-  
+
   <p>
     {{ evenement().gratuit ? 'Gratuit' : 'Payant' }}
   </p>
@@ -28,7 +29,7 @@
     <span class="badge-termine">Terminé</span>
   }
 
-  <button (click)="ajouterAuxFavoris()">
+  <button (click)="$event.stopPropagation(); ajouterAuxFavoris()">
     Ajouter aux favoris
   </button>
 

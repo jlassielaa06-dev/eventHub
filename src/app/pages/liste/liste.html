@@ -1,3 +1,4 @@
+
 <section class="liste-evenements">
 
   <h1>Liste des événements</h1>
@@ -6,9 +7,46 @@
     Nombre de favoris : {{ nbFavoris() }}
   </p>
 
+  <!-- Recherche -->
+  <div class="filtres">
+
+    <input
+      type="text"
+      placeholder="Rechercher par titre ou club..."
+      [(ngModel)]="recherche"
+    />
+
+    <!-- Filtre catégorie -->
+    <select [(ngModel)]="categorie">
+
+      <option value="Toutes">Toutes les catégories</option>
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+
+    </select>
+
+    <!-- Tri -->
+    <select [(ngModel)]="tri">
+
+      <option value="dateCroissante">Date croissante</option>
+      <option value="dateDecroissante">Date décroissante</option>
+      <option value="places">Places restantes</option>
+
+    </select>
+
+  </div>
+
+  <!-- Liste des événements -->
   <div class="cartes">
 
-    @for (evenement of serviceEvenements.liste(); track evenement.id) {
+    @for (
+      evenement of serviceEvenements.liste()
+        | filtreEvenements:recherche():categorie()
+        | triEvenements:tri();
+      track evenement.id
+    ) {
 
       <app-carte-evenement
         [evenement]="evenement"

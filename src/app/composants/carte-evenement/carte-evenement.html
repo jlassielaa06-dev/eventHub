@@ -15,6 +15,12 @@
   <p>Lieu : {{ evenement().lieu }}</p>
 
   <p>
+    Places :
+    {{ evenement().capacite
+      | etatPlaces:evenement().placesReservees }}
+  </p>
+  
+  <p>
     {{ evenement().gratuit ? 'Gratuit' : 'Payant' }}
   </p>
 

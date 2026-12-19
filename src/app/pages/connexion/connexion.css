@@ -1,0 +1,82 @@
+:host {
+  display: block;
+}
+
+.connexion {
+  width: min(420px, calc(100% - 32px));
+  margin: 70px auto;
+  padding: 40px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+}
+
+.connexion h1 {
+  color: #172554;
+  font-size: 30px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.connexion form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.connexion label {
+  color: #334155;
+  font-weight: 600;
+}
+
+.connexion input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.connexion input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.connexion p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.connexion form p {
+  color: #dc2626;
+  margin: 0;
+}
+
+.connexion button {
+  margin-top: 12px;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.connexion button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+  .connexion {
+    padding: 25px;
+    margin: 35px auto;
+  }
+}

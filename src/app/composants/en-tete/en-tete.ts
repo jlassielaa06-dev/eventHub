@@ -1,35 +1,38 @@
-
-import { Component, inject, computed } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-
+import { Component, computed, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Session } from '../../services/session';
 import { Reservations } from '../../services/reservations';
 
 @Component({
   selector: 'app-en-tete',
-  standalone: true,
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './en-tete.html',
   styleUrl: './en-tete.css'
 })
 export class EnTete {
 
-  session = inject(Session);
-  reservations = inject(Reservations);
+  private session = inject(Session);
+  private reservations = inject(Reservations);
+  private router = inject(Router);
+
+  utilisateur = this.session.utilisateur;
+  connecte = this.session.connecte;
+  role = this.session.role;
 
   nbReservations = computed(() => {
     const utilisateur = this.session.utilisateur();
 
-    if (utilisateur === null) {
+    if (!utilisateur) {
       return 0;
     }
 
     return this.reservations.liste().filter(
-      r => r.email === utilisateur.email
+      reservation => reservation.email === utilisateur.email
     ).length;
   });
 
   deconnecter() {
     this.session.deconnecter();
+    this.router.navigate(['/evenements']);
   }
 }

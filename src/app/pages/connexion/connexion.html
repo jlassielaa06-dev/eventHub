@@ -1,1 +1,52 @@
-<p>connexion works!</p>
+<section class="connexion">
+
+  <h1>Connexion</h1>
+
+  <form [formGroup]="formulaire" (ngSubmit)="soumettre()">
+
+    <div>
+      <label for="email">Adresse e-mail</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+      />
+
+      @if (formulaire.controls.email.touched &&
+           formulaire.controls.email.hasError('required')) {
+        <p> L'adresse e-mail est obligatoire. </p>
+      }
+
+      @if (formulaire.controls.email.touched &&
+           formulaire.controls.email.hasError('email')) {
+        <p> Adresse e-mail invalide. </p>
+      }
+    </div>
+
+    <div>
+      <label for="motDePasse">Mot de passe</label>
+      <input
+        id="motDePasse"
+        type="password"
+        formControlName="motDePasse"
+      />
+
+      @if (formulaire.controls.motDePasse.touched &&
+           formulaire.controls.motDePasse.hasError('required')) {
+        <p> Le mot de passe est obligatoire. </p>
+      }
+    </div>
+
+    @if (erreur) {
+      <p>{{ erreur }}</p>
+    }
+
+    <button type="submit">Se connecter</button>
+
+  </form>
+
+  <p>Comptes de démonstration :</p>
+  <p>Étudiant : etudiant@iset.tn / etudiant123</p>
+  <p>Organisateur : club@iset.tn / club123</p>
+
+</section>

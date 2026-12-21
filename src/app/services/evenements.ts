@@ -12,15 +12,33 @@ export class Evenements {
   liste = this._liste.asReadonly();
 
   reserver(id: number, nbPlaces: number): void {
-  this._liste.update(liste =>
-    liste.map(e =>
-      e.id === id
-        ? {
-            ...e,
-            placesReservees: e.placesReservees + nbPlaces
-          }
-        : e
-    )
-  );
-}
+    this._liste.update(liste =>
+      liste.map(e =>
+        e.id === id
+          ? {
+              ...e,
+              placesReservees: e.placesReservees + nbPlaces
+            }
+          : e
+      )
+    );
+  }
+
+
+  liberer(id: number, nbPlaces: number): void {
+    this._liste.update(liste =>
+      liste.map(e =>
+        e.id === id
+          ? {
+              ...e,
+              placesReservees: Math.max(
+                0,
+                e.placesReservees - nbPlaces
+              )
+            }
+          : e
+      )
+    );
+  }
+
 }

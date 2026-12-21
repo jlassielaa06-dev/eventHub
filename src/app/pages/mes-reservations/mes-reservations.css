@@ -1,0 +1,87 @@
+
+.reservations-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+h2 {
+  color: #25264a;
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.liste-reservations {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reservation-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.reservation-info h3 {
+  color: #6366f1;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.reservation-info p {
+  color: #374151;
+  margin: 8px 0;
+}
+
+.btn-annuler {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-annuler:hover {
+  background: #b91c1c;
+}
+
+.vide {
+  background: white;
+  padding: 40px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.vide h3 {
+  color: #25264a;
+}
+
+.vide p {
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.vide a {
+  display: inline-block;
+  background: #6366f1;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+
+@media (max-width: 650px) {
+  .reservation-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

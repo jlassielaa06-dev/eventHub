@@ -33,7 +33,7 @@ export const routes: Routes = [
     path: 'evenements/:id/reserver',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./pages/reservation/reservation').then(m => m.Reservation)
+      import('./pages/reservation/reservation').then(m => m.ReservationPage)
   },
   {
     path: 'organisateur/nouveau',

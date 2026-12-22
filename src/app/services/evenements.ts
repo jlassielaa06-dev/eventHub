@@ -41,4 +41,9 @@ export class Evenements {
     );
   }
 
+
+  ajouter(evenement: Evenement): void {
+    this._liste.update(liste => [...liste, evenement]);
+  }
+
 }

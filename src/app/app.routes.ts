@@ -43,6 +43,8 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'evenements'
+    loadComponent: () =>
+    import('./pages/introuvable/introuvable')
+      .then(m => m.Introuvable)
   }
 ];

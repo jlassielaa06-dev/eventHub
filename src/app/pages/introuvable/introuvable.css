@@ -1,0 +1,37 @@
+.introuvable {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.introuvable h1 {
+  font-size: 100px;
+  color: #6366f1;
+  margin: 0;
+}
+
+.introuvable h2 {
+  color: #25264a;
+  font-size: 28px;
+}
+
+.introuvable p {
+  color: #6b7280;
+  margin-bottom: 25px;
+}
+
+.introuvable a {
+  background: #6366f1;
+  color: white;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+}
+
+.introuvable a:hover {
+  background: #4f46e5;
+}
